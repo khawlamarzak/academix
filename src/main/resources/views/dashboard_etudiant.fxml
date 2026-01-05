@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.academix.controllers.DashboardEtudiantController"
+            style="-fx-background-color: #f5f5f5;">
+    
+    <!-- BARRE SUPÉRIEURE -->
+    <top>
+        <HBox style="-fx-background-color: #2ecc71; -fx-padding: 20;" spacing="20" alignment="CENTER_LEFT">
+            <Label text="🎓 AcademiX" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <!-- Informations étudiant -->
+            <VBox alignment="CENTER_RIGHT" spacing="5">
+                <Label fx:id="nomEtudiantLabel" text="Nom Étudiant" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <Label fx:id="matriculeLabel" text="Matricule" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                    <Label fx:id="niveauLabel" text="Niveau" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Notifications -->
+          
+            <Button text="🔔" onAction="#afficherNotifications" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 20px; -fx-background-radius: 50%; -fx-min-width: 45px; -fx-min-height: 45px;"/>
+        </HBox>
+    </top>
+    
+    <!-- MENU LATÉRAL -->
+    <left>
+        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-spacing: 10; -fx-min-width: 250px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 2, 0);">
+            
+            <Label text="📋 NAVIGATION" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #666; -fx-padding: 10 0 10 0;"/>
+            
+            <Button text="🏠  Accueil" onAction="#afficherAccueil"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📚  Projets Disponibles" onAction="#afficherProjets"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="👥  Mes Groupes" onAction="#afficherGroupes"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📄  Mes Documents" onAction="#afficherDocuments"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📊  Mon Avancement" onAction="#afficherAvancement"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+
+            <Button text="🔔  Notifications" onAction="#afficherNotifications"
+                   style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                   maxWidth="Infinity"/>
+
+            <Button text="⭐  Mon Évaluation" onAction="#afficherEvaluation"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+
+            
+            <Separator/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Button text="🔓  Se déconnecter" onAction="#handleLogout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <!-- ZONE DE CONTENU PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox fx:id="contentArea" spacing="20" style="-fx-padding: 30;">
+                
+                <!-- Contenu par défaut : Accueil -->
+                <VBox spacing="15" alignment="CENTER" style="-fx-padding: 50;">
+                    <Label text="🎓 Bienvenue sur AcademiX" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+                    <Label text="Utilisez le menu de gauche pour naviguer" style="-fx-font-size: 16px; -fx-text-fill: #666;"/>
+                    
+                    <HBox spacing="30" alignment="CENTER" style="-fx-padding: 40 0 0 0;">
+                        <!-- Carte 1 -->
+                        <VBox spacing="10" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2); -fx-min-width: 200;">
+                            <Label text="📚" style="-fx-font-size: 48px;"/>
+                            <Label text="Projets" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                            <Label text="Découvrir les projets" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        </VBox>
+                        
+                        <!-- Carte 2 -->
+                        <VBox spacing="10" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2); -fx-min-width: 200;">
+                            <Label text="👥" style="-fx-font-size: 48px;"/>
+                            <Label text="Groupes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                            <Label text="Rejoindre un groupe" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        </VBox>
+                        
+                        <!-- Carte 3 -->
+                        <VBox spacing="10" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2); -fx-min-width: 200;">
+                            <Label text="📊" style="-fx-font-size: 48px;"/>
+                            <Label text="Avancement" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                            <Label text="Suivre la progression" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

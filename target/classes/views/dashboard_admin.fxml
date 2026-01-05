@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.academix.controllers.DashboardAdminController"
+            style="-fx-background-color: #ecf0f1;">
+    
+    <!-- TOP : Barre supérieure -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: #e74c3c; -fx-padding: 20;">
+            
+            <Label text="⚙️ AcademiX - Administration" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <VBox alignment="CENTER_RIGHT" spacing="5">
+                <Label fx:id="nomAdminLabel" 
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Administrateur Système" 
+                       style="-fx-font-size: 12px; -fx-text-fill: #ecf0f1;"/>
+            </VBox>
+        </HBox>
+    </top>
+    
+    <!-- LEFT : Menu latéral -->
+    <left>
+        <VBox spacing="5" 
+              style="-fx-background-color: white; -fx-padding: 20; -fx-min-width: 250;"
+              BorderPane.alignment="TOP_LEFT">
+            
+            <Label text="MENU" 
+                   style="-fx-font-size: 12px; -fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-padding: 10 0 10 0;"/>
+            
+            <Button text="🏠  Vue d'ensemble" onAction="#afficherAccueil"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="👥  Utilisateurs" onAction="#afficherUtilisateurs"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📚  Projets" onAction="#afficherProjets"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="👥  Groupes" onAction="#afficherGroupes"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📊  Statistiques" onAction="#afficherStatistiques"
+                    style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+            
+            <Separator/>
+            
+            <Button text="🔓  Se déconnecter" onAction="#handleLogout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-cursor: hand;"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <!-- CENTER : Zone de contenu -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox fx:id="contentArea" spacing="20" 
+                  style="-fx-background-color: transparent;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

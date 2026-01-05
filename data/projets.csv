@@ -1,0 +1,2 @@
+id,titre,sujet,description,cahierDesCharges,dateDebut,dateFin,dateCreation,capaciteGroupes,tailleMinGroupe,tailleMaxGroupe,niveau,statut,note,commentaires,encadrantId,groupeIds
+1,Plateforme E-Learning,Développement Web,Créer une plateforme d'apprentissage en ligne moderne avec gestion des cours et des certificats,,2025-12-28,2026-03-28,2025-12-28,5,2,4,MASTER2,EN_ATTENTE,,,2,
